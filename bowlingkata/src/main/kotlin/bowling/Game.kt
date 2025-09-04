@@ -21,13 +21,15 @@ class Game {
                 score += 10 + spareBonus(frameIndex)
                 frameIndex += 2
             } else {
-                score += rolls[frameIndex] + rolls[frameIndex+1]
+                score += sumOfPinsInFrame(frameIndex)
                 frameIndex += 2
             }
         }
 
         return score
     }
+
+    private fun sumOfPinsInFrame(frameIndex: Int): Int = rolls[frameIndex] + rolls[frameIndex+1]
 
     private fun spareBonus(frameIndex: Int): Int = rolls[frameIndex+2]
 
